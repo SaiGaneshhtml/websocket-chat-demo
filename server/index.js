@@ -1,36 +1,23 @@
+const WebSocket = require('ws');
 
-const http = require('http').createServer();
+const server = new WebSocket.Server({ port: 3000 });
 
-const io = require('socket.io')(http, {
-    cors: { origin: "*" }
-});
+server.on('connection', socket => {
+  console.log('Client connected');
 
-io.on('connection', (socket) => {
-    console.log('a user connected');
+  socket.on('message', data => {
+    const msg = JSON.parse(data.toString());
 
-    socket.on('message', (message) =>     {
-        console.log(message);
-        io.emit('message', `${socket.id.substr(0,2)} said ${message}` );   
+    server.clients.forEach(client => {
+      if (client.readyState === WebSocket.OPEN) {
+        client.send(JSON.stringify(msg));
+      }
     });
+  });
+
+  socket.on('close', () => {
+    console.log('Client disconnected');
+  });
 });
 
-http.listen(8080, () => console.log('listening on http://localhost:8080') );
-
-
-// Regular Websockets
-
-// const WebSocket = require('ws')
-// const server = new WebSocket.Server({ port: '8080' })
-
-// server.on('connection', socket => { 
-
-//   socket.on('message', message => {
-
-//     socket.send(`Roger that! ${message}`);
-
-//   });
-
-// });
-
-
- 
+console.log('WebSocket server listening on ws://localhost:3000');

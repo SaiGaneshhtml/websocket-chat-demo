@@ -1,13 +1,30 @@
-# Basic Socket.io Demo
+A simple real-time chat application built using WebSockets and Node.js to understand bi-directional communication between client and server.
 
-A bare minimum Socket.io implementation. Learn about [Websockets & Socket.io](https://youtu.be/1BfCnjr_Vjg) on Youtube. 
+Tech Stack
 
-## Run it
+HTML, JavaScript
 
-```
-cd server
+Node.js
+
+WebSocket (ws)
+
+Run Steps
+cd socketio-minimal-demo/server
 npm install
-npm start
-```
+node index.js
 
-Open the `app/index.html` file in a browser. 
+cd ../app
+npx serve
+
+
+Open the shown URL in your browser.
+
+Features
+
+Real-time messaging
+
+Multi-user chat
+
+Username + color identification
+
+WebSocket based communication

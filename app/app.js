@@ -1,30 +1,31 @@
+const socket = new WebSocket('ws://localhost:3000');
 
-const socket = io('ws://localhost:8080');
+const username = prompt("Enter your name:");
+const color = '#' + Math.floor(Math.random() * 16777215).toString(16);
 
-socket.on('message', text => {
+socket.onopen = () => {
+  console.log('Connected to server');
+};
 
-    const el = document.createElement('li');
-    el.innerHTML = text;
-    document.querySelector('ul').appendChild(el)
+socket.onmessage = ({ data }) => {
+  const msg = JSON.parse(data);
 
-});
+  const el = document.createElement('li');
+  el.innerHTML = `<strong style="color:${msg.color}">${msg.name}:</strong> ${msg.text}`;
+
+  document.querySelector('ul').appendChild(el);
+};
+
+socket.onerror = (error) => {
+  console.error('WebSocket error:', error);
+};
 
 document.querySelector('button').onclick = () => {
+  const input = document.querySelector('input');
+  const text = input.value.trim();
 
-    const text = document.querySelector('input').value;
-    socket.emit('message', text)
-    
-}
-
-// Regular Websockets
-
-// const socket = new WebSocket('ws://localhost:8080');
-
-// // Listen for messages
-// socket.onmessage = ({ data }) => {
-//     console.log('Message from server ', data);
-// };
-
-// document.querySelector('button').onclick = () => {
-//     socket.send('hello');
-// }
+  if (text && socket.readyState === WebSocket.OPEN) {
+    socket.send(JSON.stringify({ name: username, color, text }));
+    input.value = '';
+  }
+};

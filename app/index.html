@@ -3,18 +3,21 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <script src="https://cdn.socket.io/socket.io-3.0.0.js"></script>
+    <title>WebSocket Chat</title>
+    <style>
+        body { font-family: Arial; padding: 20px; }
+        ul { border: 1px solid #ccc; padding: 10px; height: 300px; overflow-y: auto; }
+        li { margin: 5px 0; }
+        input { padding: 8px; width: 300px; }
+        button { padding: 8px 20px; cursor: pointer; }
+    </style>
     <script defer src="app.js"></script>
 </head>
 <body>
-
-    <ul>
-        
-    </ul>
-
-    <input placeholder="message">
+    <h1>WebSocket Chat</h1>
+    <ul></ul>
+    <br>
+    <input placeholder="Enter your message">
     <button>Send</button>
-    
 </body>
 </html>
