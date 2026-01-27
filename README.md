@@ -28,3 +28,5 @@ Multi-user chat
 Username + color identification
 
 WebSocket based communication
+
+Based on an initial WebSocket demo by Fireship (Jeff Delaney), extended with additional features and improvements.
