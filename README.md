@@ -2,6 +2,10 @@
 
 Type a message and watch it fly from you, through the server, to everyone in the room at the same moment.
 
+<a href="https://saiganesh-dinavahi.netlify.app/open-line/"><img src="docs/open-demo.svg" alt="Open live demo" height="52"></a>
+
+**Live demo: [saiganesh-dinavahi.netlify.app/open-line](https://saiganesh-dinavahi.netlify.app/open-line/)** (a practice room with four scripted friends; run the server to chat with real people)
+
 ![The room: a message flies from one person through the server to everyone](docs/screenshots/room.png)
 
 A normal web page has to keep asking "anything new?". With a **WebSocket** the page opens one line and leaves it open, like a phone call, so both sides can speak at any time. This project shows that idea in a picture, with a real chat behind it.
