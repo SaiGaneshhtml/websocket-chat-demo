@@ -1,0 +1,12 @@
+# Optional: puts the chat online for free. In Render choose New > Blueprint and pick this repo.
+services:
+  - type: web
+    name: open-line-chat
+    runtime: node
+    plan: free
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: "20"

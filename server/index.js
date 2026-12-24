@@ -1,23 +1,7 @@
-const WebSocket = require('ws');
+import { createApp } from './app.js';
 
-const server = new WebSocket.Server({ port: 3000 });
+const app = createApp();
+const port = await app.listen(Number(process.env.PORT ?? 3000));
+console.log(`Chat is ready at http://localhost:${port}. Open it in two windows to talk to yourself.`);
 
-server.on('connection', socket => {
-  console.log('Client connected');
-
-  socket.on('message', data => {
-    const msg = JSON.parse(data.toString());
-
-    server.clients.forEach(client => {
-      if (client.readyState === WebSocket.OPEN) {
-        client.send(JSON.stringify(msg));
-      }
-    });
-  });
-
-  socket.on('close', () => {
-    console.log('Client disconnected');
-  });
-});
-
-console.log('WebSocket server listening on ws://localhost:3000');
+for (const signal of ['SIGINT', 'SIGTERM']) process.on(signal, () => app.close().then(() => process.exit(0)));
